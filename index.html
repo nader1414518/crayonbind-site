@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrayonBind — Kids Coloring Book &amp; Amazon KDP Studio</title>
+  <meta name="description" content="CrayonBind turns kids' coloring and drawing into real print-ready Amazon KDP paperback books. 200+ coloring pages, Stay-Inside-the-Lines brushes, 6 languages including Arabic, and 100% ad-free." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --cream: #FFFBF5;
+      --coral: #F43F5E;
+      --violet: #7C3AED;
+      --sky: #0EA5E9;
+      --slate: #1E293B;
+      --muted: #64748B;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #FFE4E6;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.22);
+    }
+    .brand span { color: var(--coral); }
+    .links { display: flex; gap: 20px; align-items: center; }
+    .links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .links a:hover { color: var(--coral); }
+    .hero {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 64px 20px 44px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--coral), var(--violet));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--coral), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--coral), var(--violet));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(244, 63, 94, 0.25);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--slate);
+      border: 2px solid #E2E8F0;
+    }
+    .grid {
+      max-width: 1020px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid #F1F5F9;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      background: #FFF1F2;
+    }
+    .card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid #FFE4E6;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--slate); font-weight: 700; text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: var(--coral); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="CrayonBind App Icon" />
+        <div>Crayon<span>Bind</span></div>
+      </a>
+      <div class="links">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill">100% Ad-Free &bull; Kid-Safe &bull; iOS &amp; Android</div>
+      <h1>Color, Draw &amp; Turn Kid Art Into <em>Real Printed Books</em></h1>
+      <p class="subtitle">
+        CrayonBind pairs 200+ charming coloring pages and smart Stay-Inside-the-Lines brushes with a simple 3-step Parent Studio that exports print-ready Amazon KDP paperback PDFs.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="support.html">Get Help &amp; Support</a>
+        <a class="btn btn-secondary" href="privacy.html">Read Kids Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="icon-badge">🎨</div>
+        <h3>200+ Original Coloring Pages</h3>
+        <p>Animals, Dinosaurs, Space, Ocean, Vehicles, Fantasy, Food, Nature, ABCs, Numbers, Mandalas &amp; more — 80 free starter pages plus 121 Pro pages.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">✨</div>
+        <h3>Stay-Inside-the-Lines &amp; Zoom</h3>
+        <p>Smart region-clipped crayons, markers, and magic rainbow brushes keep colors neatly inside outlines, with pinch-to-zoom up to 350% for tiny details.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">📚</div>
+        <h3>3-Step Amazon KDP Book Studio</h3>
+        <p>Protected by an adult Parental Gate. Compile your child's digital drawings or scanned paper art into 300-DPI Interior &amp; Wraparound Cover PDFs ready for Amazon KDP.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">🌍</div>
+        <h3>6 Languages + Full Arabic RTL</h3>
+        <p>Switch seamlessly between English, Arabic (full right-to-left interface), Spanish, French, German, and Japanese right inside the app.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">🏆</div>
+        <h3>Reward Celebrations</h3>
+        <p>Every finished drawing triggers a joyful confetti shower and 3-star trophy celebration while saving progress directly on the home screen.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge">🛡️</div>
+        <h3>Zero Ads. Zero Tracking.</h3>
+        <p>Built from the ground up for families and COPPA / Apple Kids Category compliance. No ads, no external kid links, and no personal data collection.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CrayonBind &mdash; Created by Nader Sayed</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:nader19113118@gmail.com">nader19113118@gmail.com</a>
+    </p>
+  </footer>
+</body>
+</html>
